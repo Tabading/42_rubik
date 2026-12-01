@@ -12,7 +12,15 @@ cubi = cc.CubieCube()
 
 
 # maybe add progess
-def create_table(fname, size, coord_amt, set_func, get_func, mult_func, phase2=False):
+def create_table(
+        fname,
+        size,
+        coord_amt,
+        set_func,
+        get_func,
+        mult_func,
+        phase2=False
+):
     if not path.isfile(path.join(FOLDER, fname)):
         print("create " + fname + " ...")
         table = ar.array('H', [0] * size)
@@ -26,7 +34,8 @@ def create_table(fname, size, coord_amt, set_func, get_func, mult_func, phase2=F
                 for k in range(3):  # 3 times per move
                     mult_func(defs.basic_move_cubies[j])
                     # only R2, F2, L2 and B2 in phase 2
-                    if phase2 and j in [Color.R, Color.F, Color.L, Color.B] and k != 1:
+                    if phase2 and j in \
+                            [Color.R, Color.F, Color.L, Color.B] and k != 1:
                         continue
                     table[Const.MAX_MOVE * i + 3 * j + k] = get_func()
                 mult_func(defs.basic_move_cubies[j])
@@ -111,8 +120,6 @@ ud_edge = create_table(
 
 # Phase2_Edgemerge from coord.py
 
-
-
 # Move_Corners
 corner_perm = create_table(
     "phase2_corner_perm_table",
@@ -151,7 +158,7 @@ if __name__ == "__main__":
                       "move_tables/edge_flip_table"))
     print(files_equal("../../twophase/move_slice_sorted",
                       "move_tables/slice_sorted_table"))
-    
+
     print(files_equal("../../twophase/move_u_edges",
                       "move_tables/u_edge_table"))
     print(files_equal("../../twophase/move_d_edges",

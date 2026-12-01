@@ -1,7 +1,6 @@
 
 # step 1 create CubieCube so i can start on the percompute of the tables
 from architecture.enums import Corner as Co, Edge as Ed
-import traceback
 from architecture.helper import handle_ori_change, rotate_left, rotate_right
 from math import comb
 # NOTES
@@ -297,8 +296,8 @@ class CubieCube():
         - First invalidate all edges to -1
         - Use coord2 to rotate UDSlices into the specified order they should be
             encountered in
-        - Use coord1 to find the locations for those slices and put them there in
-            new order
+        - Use coord1 to find the locations for those slices and put them there
+            in new order
         - Fill other edges in orderof array
         '''
 

@@ -23,7 +23,7 @@ def handle_ori_change(ori, o_A, o_B):
     - a mirrored cube can have 3, 4, 5
         - mirrored means it was affected by the S_LR symmetry
 
-    each ori +- 3 is essentially mod(3) but in a way that we can also 
+    each ori +- 3 is essentially mod(3) but in a way that we can also
     end up in the mirrored range. '''
     # 2 normal
     if o_A < 3 and o_B < 3:
