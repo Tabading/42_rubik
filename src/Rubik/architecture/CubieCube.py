@@ -127,7 +127,6 @@ class CubieCube():
             0-1 2 bigger par = 9
         i = 1
             0 not bigger par = 9
-        
         '''
 
         par = 0
