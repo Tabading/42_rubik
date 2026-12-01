@@ -16,7 +16,7 @@ def rotate_left(arr, first, last):
     arr[last] = temp
 
 
-def handle_ori_change(o_A, o_B):
+def handle_ori_change(ori, o_A, o_B):
     ''' handle the orientation change when multiplying the cubes.
 
     - a normal cube can have ori 0, 1, 2
@@ -25,24 +25,19 @@ def handle_ori_change(o_A, o_B):
 
     each ori +- 3 is essentially mod(3) but in a way that we can also 
     end up in the mirrored range. '''
-    ori = 0
     # 2 normal
     if o_A < 3 and o_B < 3:
         ori = o_A + o_B
         if ori >= 3:
             ori -= 3
-    # both results are 3 - 5, so mirrored. order matters, can't be combined
-    # A normal, B mirrored
     elif o_A < 3 <= o_B:
         ori = o_A + o_B
         if ori >= 6:
             ori -= 3
-    # A mirrored, B normal
     elif o_A >= 3 > o_B:
         ori = o_A - o_B
         if ori < 3:
             ori += 3
-    # Both mirrored result normal cube
     elif o_A >= 3 and o_B >= 3:
         ori = o_A - o_B
         if ori < 0:

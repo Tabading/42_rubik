@@ -60,12 +60,13 @@ class CubieCube():
 
         cc = [0] * 8
         co = [0] * 8
+        ori = 0
         # fill new arrays with updated values
         for i in Co:
             cc[i] = self.cc[b.cc[i]]
             ori_A = self.co[b.cc[i]]
             ori_B = b.co[i]
-            co[i] = handle_ori_change(ori_A, ori_B)
+            co[i] = handle_ori_change(ori, ori_A, ori_B)
         # update the values
         for i in Co:
             self.cc[i] = cc[i]
@@ -555,12 +556,12 @@ class CubieCube():
         class cube
         '''
 
-        self.cp = [i for i in Co]
+        self.cc = [i for i in Co]
         for i in Co:
             k = coord % (i + 1)
             coord //= i + 1
             while k > 0:
-                rotate_right(self.cp, 0, i)
+                rotate_right(self.cc, 0, i)
                 k -= 1
 
     def get_ud_edges(self):
