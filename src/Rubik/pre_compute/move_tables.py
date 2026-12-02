@@ -86,8 +86,8 @@ def create_p2_edgemerge(fname, size):
                                 c_ud.ec[e] = c_u.ec[e]
                             if c_d.ec[e] in edge_d:
                                 c_ud.ec[e] = c_d.ec[e]
-                        table[Const.MAX_UDSLICE_PERM * i + k
-                              ] = c_ud.get_ud_edges()
+                        table[Const.MAX_UDSLICE_PERM * i + k] \
+                            = c_ud.get_ud_edges()
                         cnt += 1
                         if cnt % 2000 == 0:
                             print('.', end='', flush=True)
