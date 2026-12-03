@@ -11,6 +11,7 @@ FOLDER = "move_tables"
 class Constants(IntEnum):
     MAX_MOVE = 18
     MAX_SYM = 48
+    MAX_SYM_SUB = 16
     MAX_UDSLICE_PERM = 24  # 24 possible permutations for UDSlice edges
 
     MAX_TWIST_PHASE1 = 2187  # 3^7 possible corner orientations in phase 1

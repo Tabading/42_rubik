@@ -1,6 +1,6 @@
 
 from architecture.enums import Color, Constants as Const, BasicSymm as Symm, \
-    Corner as Co, Edge as Ed
+    Corner as Co, Edge as Ed, Move as Mv
 from architecture.CubieCube import CubieCube
 import array as ar
 
@@ -151,3 +151,24 @@ for i in range(Const.MAX_SYM):
             inv_idx[i] = j
             break
 
+mult_sym = ar.array('B', [0] * (Const.MAX_SYM * Const.MAX_SYM))
+for i in range(Const.MAX_SYM):
+    for j in range(Const.MAX_SYM):
+        cubi = CubieCube(symCube[i].cc, symCube[i].co,
+                         symCube[i].ec, symCube[i].eo)
+        cubi.multiply(symCube[j])
+        for k in range(Const.MAX_SYM):
+            if cubi == symCube[k]:
+                mult_sym[Const.MAX_SYM * i + j] = k
+                break
+
+conj_symMove = ar.array('H', [0] * (Const.MAX_MOVE * Const.MAX_SYM))
+for sym in range(Const.MAX_SYM):
+    for m in Mv:
+        cubi = CubieCube(symCube[sym].cc, symCube[sym].co,
+                         symCube[sym].ec, symCube[sym].eo)
+        cubi.multiply(all_move_cube[m])
+        cubi.multiply(symCube[inv_idx[sym]])
+        for m2 in Mv:
+            if cubi == all_move_cube[m2]:
+                conj_symMove[Const.MAX_MOVE * sym + m] = m2

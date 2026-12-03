@@ -47,6 +47,22 @@ class CubieCube():
         else:
             self.eo = ed_ori[:]
 
+    def __str__(self):
+        ret = 'Corner:\n'
+        for i in Co:
+            ret = ret + '(' + str(self.cc[i]) + ',' + str(self.co[i]) + ')'
+        ret += '\nEdges:\n'
+        for i in Ed:
+            ret = ret + '(' + str(self.ec[i]) + ',' + str(self.eo[i]) + ')'
+        return ret
+
+    def __eq__(self, other):
+        if self.cc == other.cc and self.co == other.co and \
+           self.ec == other.ec and self.eo == other.eo:
+            return True
+        else:
+            return False
+
 #  math
 
     def corner_multiply(self, b):
