@@ -261,7 +261,7 @@ class CubieCube():
         j = 0
         for i in Ed:
             if self.ec[i] == -1:
-                self.ec[i] == otherSlices[j]
+                self.ec[i] = otherSlices[j]
                 j += 1
 
     def get_slice_sorted(self):
@@ -345,7 +345,7 @@ class CubieCube():
         j = 0
         for i in Ed:
             if self.ec[i] == -1:
-                self.ec[i] == otherSlices[j]
+                self.ec[i] = otherSlices[j]
                 j += 1
 
 # region: for u & d edges:

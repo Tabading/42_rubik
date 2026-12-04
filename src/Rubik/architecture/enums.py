@@ -18,6 +18,8 @@ class Constants(IntEnum):
     MAX_FLIP_PHASE1 = 2048  # 2^11 possible edge orientations in phase 1
     MAX_SLICE_SORTED_PHASE1 = 11880  # 12*11*10*9 possible positions  in phase1
     MAX_SLICE_PHASE1 = 495  # also MAX_SLICE_SORTED // MAX_UDSLICE_PERM
+    MAX_FLIPSLICE_CLASS = 64430
+    MAX_CORNERS_CLASS = 2768
 
     MAX_U_EDGES_PHASE2 = 1680  # 1680 for solved
     MAX_CORNERS_PHASE2 = 40320  # 8! corner permutations in phase 2
